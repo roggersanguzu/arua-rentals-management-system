@@ -12,3 +12,7 @@ export { Notification } from "./Notification";
 export { AuditLog } from "./AuditLog";
 export { Report } from "./Report";
 export { PasswordReset } from "./PasswordReset";
+export { Booking } from "./Booking";
+export { AvailabilityBlock } from "./AvailabilityBlock";
+export { RenovationExpense } from "./RenovationExpense";
+export { PlatformTransaction } from "./PlatformTransaction";

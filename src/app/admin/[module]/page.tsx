@@ -3,6 +3,7 @@ import { ResourceManager } from "@/components/modules/resource-manager";
 import { AnalyticsScreen } from "@/components/modules/analytics-screen";
 import { AccountSettings } from "@/components/modules/account-settings";
 import { moduleConfigs } from "@/lib/module-config";
+import { TaxReadinessScreen } from "@/components/modules/tax-readiness-screen";
 
 export default async function AdminModulePage({
   params,
@@ -12,6 +13,7 @@ export default async function AdminModulePage({
   const { module: slug } = await params;
   if (slug === "analytics") return <AnalyticsScreen />;
   if (slug === "settings") return <AccountSettings />;
+  if (slug === "tax") return <TaxReadinessScreen />;
   const moduleConfig = moduleConfigs[slug];
   if (!moduleConfig) notFound();
   return <ResourceManager config={moduleConfig} />;

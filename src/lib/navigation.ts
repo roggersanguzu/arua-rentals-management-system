@@ -6,12 +6,17 @@ export const adminNavigation: NavItem[] = [
   { label: "Overview", href: "/admin/dashboard", icon: "home" },
   { label: "Properties", href: "/admin/properties", icon: "building" },
   { label: "Units", href: "/admin/units", icon: "key" },
+  { label: "Marketplace", href: "/admin/bookings", icon: "search" },
+  { label: "Availability", href: "/admin/availability-blocks", icon: "chart" },
   { label: "Tenants", href: "/admin/tenants", icon: "users" },
   { label: "Leases", href: "/admin/leases", icon: "document" },
   { label: "Payments", href: "/admin/payments", icon: "payment" },
   { label: "Maintenance", href: "/admin/maintenance", icon: "maintenance" },
+  { label: "Renovations", href: "/admin/renovations", icon: "maintenance" },
   { label: "Notifications", href: "/admin/notifications", icon: "bell" },
   { label: "Reports", href: "/admin/reports", icon: "chart" },
+  { label: "Tax readiness", href: "/admin/tax", icon: "receipt" },
+  { label: "Platform revenue", href: "/admin/platform-revenue", icon: "payment" },
   { label: "Users", href: "/admin/users", icon: "shield" },
 ];
 
