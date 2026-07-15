@@ -108,13 +108,17 @@ export default function Home() {
               </p>
               <div className="hero-actions">
                 <Link href="/login" className="button button-large">
-                  Open management workspace <Icon name="arrow" />
+                  <span className="hero-action-label">
+                    Open management workspace
+                  </span>
+                  <Icon name="arrow" />
                 </Link>
                 <Link
                   href="#experience"
                   className="button button-large button-ghost"
                 >
-                  <span className="play-button">▶</span>Tour the experience
+                  <span className="play-button">▶</span>
+                  <span className="hero-action-label">Tour the experience</span>
                 </Link>
               </div>
               <div className="hero-proof">

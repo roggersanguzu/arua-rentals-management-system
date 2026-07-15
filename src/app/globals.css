@@ -6116,3 +6116,229 @@ svg {
     gap: 18px;
   }
 }
+
+/* Final small-screen hero layout. Keep this block last so it wins the cascade. */
+@media (max-width: 700px) {
+  .marketing-page {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .marketing-page .container {
+    width: min(1180px, calc(100% - 24px));
+  }
+  .hero-reimagined {
+    min-height: 0;
+    padding-top: 96px;
+  }
+  .hero-reimagined .hero-inner {
+    width: min(1180px, calc(100% - 24px));
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+  .hero-reimagined .hero-copy,
+  .hero-reimagined .hero-actions,
+  .hero-reimagined .hero-proof {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-reimagined .hero-kicker {
+    display: grid;
+    grid-template-columns: 7px minmax(0, 1fr) 13px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    gap: 9px;
+    margin-inline: auto;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 8px;
+    line-height: 1.45;
+    letter-spacing: 0.07em;
+    text-align: center;
+  }
+  .hero-reimagined .hero-kicker strong {
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero-reimagined .hero-kicker span,
+  .hero-reimagined .hero-kicker svg {
+    justify-self: center;
+  }
+  .hero-reimagined h1 {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 16px;
+    font-size: clamp(29px, 8.5vw, 38px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .hero-reimagined .hero-copy > p {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: clamp(13px, 3.8vw, 15px);
+    line-height: 1.65;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero-reimagined .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: stretch;
+    gap: 10px;
+    margin: 22px 0;
+  }
+  .hero-reimagined .hero-actions .button {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    height: auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0.8rem 1rem;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+  .hero-action-label {
+    min-width: 0;
+    max-width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero-reimagined .hero-actions svg,
+  .hero-reimagined .play-button {
+    flex: 0 0 auto;
+  }
+  .hero-reimagined .hero-proof {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin: 22px auto 0;
+    text-align: center;
+  }
+  .hero-reimagined .hero-proof > span {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: center;
+    align-items: center;
+    row-gap: 4px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 12px;
+    text-align: center;
+  }
+  .hero-reimagined .hero-proof svg {
+    grid-row: auto;
+    width: 29px;
+    height: 29px;
+    margin-bottom: 2px;
+  }
+  .hero-reimagined .hero-proof b,
+  .hero-reimagined .hero-proof small {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .hero-reimagined .hero-proof b {
+    font-size: 12px;
+  }
+  .hero-reimagined .hero-proof small {
+    display: block;
+    margin: 0;
+    font-size: 10px;
+  }
+  .hero-reimagined .hero-visual {
+    width: 100%;
+    min-width: 0;
+    height: 350px;
+    overflow: hidden;
+  }
+  .hero-reimagined .property-scene {
+    transform: scale(0.58);
+  }
+  .hero-reimagined .hero-metrics {
+    width: min(1180px, calc(100% - 24px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+  }
+  .hero-reimagined .hero-metrics > a {
+    min-width: 0;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .hero-reimagined .hero-metrics > a strong,
+  .hero-reimagined .hero-metrics > a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .marketing-page .container,
+  .hero-reimagined .hero-inner,
+  .hero-reimagined .hero-metrics {
+    width: min(1180px, calc(100% - 20px));
+  }
+  .hero-reimagined {
+    padding-top: 88px;
+  }
+  .hero-reimagined h1 {
+    font-size: clamp(27px, 9vw, 32px);
+    line-height: 1.12;
+  }
+  .hero-reimagined .hero-actions .button {
+    min-height: 50px;
+    padding-inline: 0.75rem;
+    font-size: 13px;
+  }
+  .hero-reimagined .hero-visual {
+    height: 300px;
+  }
+  .hero-reimagined .property-scene {
+    transform: scale(0.48);
+  }
+  .hero-reimagined .hero-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-reimagined .hero-metrics > a,
+  .hero-reimagined .hero-metrics > a:nth-child(n) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 300px) {
+  .site-header .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .site-header .brand-copy strong {
+    font-size: 15px;
+  }
+  .site-header .theme-button,
+  .site-header .menu-button {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-reimagined h1 {
+    font-size: 26px;
+  }
+  .hero-reimagined .hero-kicker {
+    font-size: 7px;
+  }
+}
