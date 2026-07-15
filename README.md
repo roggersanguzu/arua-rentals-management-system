@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arua Rental Property Intelligence
 
-## Getting Started
+Arua Rental Property Intelligence is a full-stack Next.js App Router platform for rental operations in Uganda. It combines public, administrator and tenant experiences with a responsive design system and a MongoDB business layer.
 
-First, run the development server:
+## Route architecture
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `/` provides the public product experience.
+- `/login`, `/forgot-password`, `/reset-password` and `/register` handle authentication.
+- `/admin/*` contains the protected management workspace.
+- `/tenant/*` contains the protected resident workspace.
+- `/api/*` provides authenticated CRUD, analytics, upload, reminder and recovery APIs.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Route groups are intentionally used only for `(auth)`. Administrator and tenant names are concrete URL segments, preventing parallel pages from resolving to the same path.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Configure the existing, Git-ignored `.env.local` file. There is no duplicate `.env.example` file.
+2. Set `MONGODB_URI` to MongoDB Atlas. Only use `127.0.0.1:27017` when a local MongoDB service is running.
+3. Create a Cloudinary account and set all three `CLOUDINARY_*` values for images, videos, PDFs and documents.
+4. Configure `RESEND_API_KEY` and `MAIL_FROM` for email delivery. SMTP is an optional alternative.
+5. Install packages with `npm install`, then start with `npm run dev`.
+6. Open `http://localhost:3000` and sign in using the server-only bootstrap administrator in `.env.local`.
 
-## Learn More
+Never commit `.env.local`. The bootstrap password is hashed with bcrypt when the super-admin is first created; rotate the environment value and database password before production deployment.
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` contains routes and API adapters.
+- `src/components` contains shared UI and feature presentation.
+- `src/lib` contains authentication, navigation and infrastructure helpers.
+- `src/services` contains business workflows.
+- `src/models` contains persistence schemas.
+- `src/actions` contains server-side form mutations.
+- `src/types` contains domain contracts.
+- `src/utils` contains pure formatting helpers.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Implemented modules
 
-## Deploy on Vercel
+- MongoDB models for users, properties, units, tenants, leases, payments, receipts, maintenance requests, reported issues, documents, notifications, audit logs, reports and password resets
+- Role-based signed sessions with bcrypt passwords, managed user creation and immediate account suspension
+- Property/unit occupancy synchronization and active-lease integrity checks
+- Payment recording, Cloudinary PDF receipts and resident notifications
+- Maintenance and lost-item workflows with image/video evidence
+- Cloudinary storage for images, videos, PDFs and documents; MongoDB stores asset URLs, public IDs and metadata
+- Live admin and tenant dashboards, lease-expiry windows, vacancy signals and 12-month analytics
+- Financial, occupancy, lease-expiry and maintenance report generation with optional Cloudinary PDF output
+- Rent reminder generation, Resend or SMTP delivery, password recovery and complete audit logging
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application can build without external services, but runtime data operations require MongoDB. Uploads and generated PDFs require Cloudinary. Email delivery requires Resend or SMTP. Use `/api/health` to inspect runtime integration status.

@@ -1,0 +1,4 @@
+import { Schema, model, models } from "mongoose";
+import { assetSchema } from "./shared";
+const schema=new Schema({requestNumber:{type:String,required:true,unique:true,index:true},tenant:{type:Schema.Types.ObjectId,ref:"Tenant",required:true,index:true},unit:{type:Schema.Types.ObjectId,ref:"Unit",required:true,index:true},title:{type:String,required:true},description:{type:String,required:true},category:{type:String,default:"general"},priority:{type:String,enum:["low","medium","high","emergency"],default:"medium"},status:{type:String,enum:["pending","assigned","in_progress","completed"],default:"pending",index:true},assignee:{type:Schema.Types.ObjectId,ref:"User"},media:[assetSchema],scheduledAt:Date,completedAt:Date,resolution:String,createdBy:{type:Schema.Types.ObjectId,ref:"User"}},{timestamps:true});
+export const MaintenanceRequest=models.MaintenanceRequest||model("MaintenanceRequest",schema);

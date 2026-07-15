@@ -1,0 +1,4 @@
+import { Schema, model, models } from "mongoose";
+import { assetSchema } from "./shared";
+const schema=new Schema({tenant:{type:Schema.Types.ObjectId,ref:"Tenant",required:true,index:true},lease:{type:Schema.Types.ObjectId,ref:"Lease",required:true,index:true},unit:{type:Schema.Types.ObjectId,ref:"Unit",required:true},amount:{type:Number,required:true,min:0},method:{type:String,enum:["cash","bank","mobile_money","card","other"],required:true},reference:{type:String,required:true,unique:true},periodMonth:{type:String,required:true,index:true},paidAt:{type:Date,default:Date.now},status:{type:String,enum:["pending","completed","failed","refunded"],default:"completed",index:true},proof:assetSchema,notes:String,recordedBy:{type:Schema.Types.ObjectId,ref:"User"}},{timestamps:true});
+export const Payment=models.Payment||model("Payment",schema);

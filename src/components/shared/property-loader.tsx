@@ -1,0 +1,1 @@
+export function PropertyLoader({label="Preparing your workspace"}:{label?:string}){return <div className="property-loader" role="status" aria-live="polite"><div className="loader-building"><i/><i/><i/><i/><i/><i/><span/></div><div className="loader-ground"><i/></div><strong>{label}</strong><small>Organizing your property information</small></div>}
