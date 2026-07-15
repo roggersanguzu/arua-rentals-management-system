@@ -3432,6 +3432,15 @@ svg {
 .hero-reimagined .hero-copy {
   position: relative;
   z-index: 3;
+  min-width: 0;
+  max-width: 100%;
+}
+.hero-reimagined .hero-kicker {
+  max-width: 100%;
+}
+.hero-reimagined .hero-kicker strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .hero-reimagined .hero-kicker svg {
   width: 13px;
@@ -3444,12 +3453,15 @@ svg {
   grid-template-columns: repeat(3, 1fr);
   gap: 9px;
   margin-top: 32px;
+  min-width: 0;
+  max-width: 100%;
 }
 .hero-proof > span {
   display: grid;
-  grid-template-columns: 25px 1fr;
+  grid-template-columns: 25px minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: 8px;
+  min-width: 0;
   padding: 11px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -3466,11 +3478,17 @@ svg {
   color: var(--navy);
 }
 .hero-proof b {
-  font-size: 9px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 .hero-proof small {
-  font-size: 7px;
+  min-width: 0;
+  font-size: 9px;
+  line-height: 1.35;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .hero-metrics > a {
   position: relative;
@@ -4426,13 +4444,77 @@ svg {
 }
 @media (max-width: 580px) {
   .hero-reimagined {
+    min-height: 0;
     padding-top: 105px;
   }
+  .hero-reimagined .hero-inner {
+    min-height: 0;
+    gap: 18px;
+  }
+  .hero-reimagined .hero-copy {
+    width: 100%;
+  }
+  .hero-reimagined .hero-kicker {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-align: left;
+  }
+  .hero-reimagined .hero-kicker strong {
+    flex: 1;
+  }
   .hero-reimagined h1 {
-    font-size: 43px;
+    max-width: 100%;
+    margin: 22px 0 18px;
+    font-size: clamp(36px, 11vw, 43px);
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .hero-reimagined .hero-copy > p {
+    max-width: 100%;
+    margin: 0 auto;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+  .hero-reimagined .hero-actions {
+    width: 100%;
+    margin: 24px 0;
+    gap: 10px;
+  }
+  .hero-reimagined .hero-actions .button {
+    min-width: 0;
+    height: auto;
+    padding: 0.85rem 1rem;
+    line-height: 1.35;
+    white-space: normal;
   }
   .hero-proof {
     grid-template-columns: 1fr;
+    width: 100%;
+    gap: 8px;
+    margin-top: 24px;
+    text-align: left;
+  }
+  .hero-proof > span {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 12px 14px;
+  }
+  .hero-proof svg {
+    width: 28px;
+    height: 28px;
+  }
+  .hero-proof b {
+    font-size: 12px;
+  }
+  .hero-proof small {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
   }
   .hero-reimagined .hero-visual {
     height: 420px;
@@ -4502,6 +4584,17 @@ svg {
   }
   .whatsapp-pulse {
     left: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .hero-reimagined .hero-kicker {
+    font-size: 8px;
+  }
+  .hero-reimagined h1 {
+    font-size: 35px;
+  }
+  .hero-reimagined .hero-actions .button {
+    font-size: 14px;
   }
 }
 
@@ -5826,7 +5919,7 @@ svg {
 }
 
 .hero-proof small {
-  display: none;
+  display: block;
 }
 
 /* Fluid workspace welcome panels */
