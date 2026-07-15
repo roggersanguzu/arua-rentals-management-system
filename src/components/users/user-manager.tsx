@@ -26,6 +26,7 @@ export function UserManager(){
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
   const [currentRole,setCurrentRole]=useState("");
+  const [printGeneratedAt,setPrintGeneratedAt]=useState("");
 
   const load=useCallback(async()=>{
     setLoading(true);
@@ -76,11 +77,12 @@ export function UserManager(){
     [users,query],
   );
   const dailyUsers=filtered.filter(user=>new Date(user.createdAt).toDateString()===new Date().toDateString());
+  function printDailyReport(){setPrintGeneratedAt(new Date().toISOString());window.setTimeout(()=>window.print(),0)}
 
   return <>
     <section className="page-heading">
       <div><div className="eyebrow">Role-based access control</div><h1>User management</h1><p>Create accounts, assign appropriate roles and immediately enforce suspensions.</p></div>
-      <div className="heading-actions"><button type="button" className="button button-ghost" onClick={()=>window.print()}><Icon name="receipt"/>Print daily report</button><button className="button" onClick={()=>setShowForm(!showForm)}><Icon name={showForm?"close":"plus"}/>{showForm?"Cancel":"Add user"}</button></div>
+      <div className="heading-actions"><button type="button" className="button button-ghost" onClick={printDailyReport}><Icon name="receipt"/>Print daily report</button><button className="button" onClick={()=>setShowForm(!showForm)}><Icon name={showForm?"close":"plus"}/>{showForm?"Cancel":"Add user"}</button></div>
     </section>
     {(error||notice)&&<div className={`workspace-alert ${error?"error":"success"}`}>{error||notice}<button onClick={()=>{setError("");setNotice("")}}><Icon name="close"/></button></div>}
     <section className="module-summary">
@@ -107,11 +109,11 @@ export function UserManager(){
           <span><i className="user-avatar">{user.name.split(" ").map(part=>part[0]).slice(0,2).join("")}</i><span><b>{user.name}</b><small>{user.email}</small></span></span>
           <span>{roleLabel(user.role)}</span>
           <span><i className={`status-dot ${user.status}`}/>{roleLabel(user.status)}</span>
-          <span>{new Date(user.createdAt).toLocaleDateString()}</span>
+          <span>{new Date(user.createdAt).toLocaleDateString("en-UG",{timeZone:"Africa/Kampala"})}</span>
           <span><button disabled={user.role==="super_admin"||(currentRole!=="super_admin"&&user.role!=="tenant")} className={user.status==="active"?"suspend-button":"activate-button"} onClick={()=>toggle(user)}>{user.status==="active"?"Suspend":"Reactivate"}</button></span>
         </div>)}
       </div>}
     </section>
-    <section className="print-module-report" aria-hidden="true"><header><span>Arua Rental Property Intelligence</span><h1>User management daily activity</h1><p>Generated {new Date().toLocaleString()} · {dailyUsers.length} account{dailyUsers.length===1?"":"s"} created today</p></header><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead><tbody>{dailyUsers.map((user,index)=><tr key={user._id}><td>{index+1}</td><td>{user.name}</td><td>{user.email}</td><td>{roleLabel(user.role)}</td><td>{roleLabel(user.status)}</td><td>{new Date(user.createdAt).toLocaleString()}</td></tr>)}</tbody></table><footer>Prepared from the authorized management workspace.</footer></section>
+    <section className="print-module-report" aria-hidden="true"><header><span>Arua Rental Property Intelligence</span><h1>User management daily activity</h1><p>Generated {printGeneratedAt?new Date(printGeneratedAt).toLocaleString("en-UG",{timeZone:"Africa/Kampala"}):"when printed"} · {dailyUsers.length} account{dailyUsers.length===1?"":"s"} created today</p></header><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead><tbody>{dailyUsers.map((user,index)=><tr key={user._id}><td>{index+1}</td><td>{user.name}</td><td>{user.email}</td><td>{roleLabel(user.role)}</td><td>{roleLabel(user.status)}</td><td>{new Date(user.createdAt).toLocaleString("en-UG",{timeZone:"Africa/Kampala"})}</td></tr>)}</tbody></table><footer>Prepared from the authorized management workspace.</footer></section>
   </>;
 }

@@ -25,7 +25,7 @@ export default function ErrorPage({
             Try again
           </button>
           <Link className="button button-ghost" href="/">
-            Return home
+            Return homes
           </Link>
         </div>
       </section>

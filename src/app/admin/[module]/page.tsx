@@ -13,7 +13,7 @@ export default async function AdminModulePage({
   const { module: slug } = await params;
   if (slug === "analytics") return <AnalyticsScreen />;
   if (slug === "settings") return <AccountSettings />;
-  if (slug === "tax") return <TaxReadinessScreen />;
+  if (slug === "tax") return <TaxReadinessScreen currentYear={new Date().getFullYear()} />;
   const moduleConfig = moduleConfigs[slug];
   if (!moduleConfig) notFound();
   return <ResourceManager config={moduleConfig} />;

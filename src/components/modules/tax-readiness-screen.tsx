@@ -33,8 +33,8 @@ const ugx = (value: number) =>
     currency: "UGX",
     maximumFractionDigits: 0,
   }).format(value);
-export function TaxReadinessScreen() {
-  const [year, setYear] = useState(new Date().getFullYear());
+export function TaxReadinessScreen({ currentYear }: { currentYear: number }) {
+  const [year, setYear] = useState(currentYear);
   const [data, setData] = useState<Report | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {

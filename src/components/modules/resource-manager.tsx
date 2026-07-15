@@ -10,7 +10,7 @@ type Item=Record<string,unknown>&{_id:string};
 const nested=(item:unknown,path:string):unknown=>path.split(".").reduce<unknown>((value,key)=>value&&typeof value==="object"?(value as Record<string,unknown>)[key]:undefined,item);
 const labelFor=(item:Item)=>String(item.name||item.email||item.unitNumber||nested(item,"user.name")||item.receiptNumber||item.reference||item.requestNumber||item.issueNumber||item._id);
 function setNested(target:Record<string,unknown>,path:string,value:unknown){const keys=path.split(".");let cursor=target;keys.forEach((key,index)=>{if(index===keys.length-1)cursor[key]=value;else{cursor[key]=(cursor[key] as Record<string,unknown>)||{};cursor=cursor[key] as Record<string,unknown>}})}
-function display(value:unknown,key:string){if(value===null||value===undefined||value==="")return "Not provided";if(typeof value==="object")return labelFor(value as Item);if(key.toLowerCase().includes("date")||key.endsWith("At")){const date=new Date(String(value));if(!Number.isNaN(date.valueOf()))return date.toLocaleDateString();}if(key.toLowerCase().includes("amount")||key==="monthlyRent")return new Intl.NumberFormat("en",{style:"currency",currency:"UGX",maximumFractionDigits:0}).format(Number(value));return String(value).replaceAll("_"," ");}
+function display(value:unknown,key:string){if(value===null||value===undefined||value==="")return "Not provided";if(typeof value==="object")return labelFor(value as Item);if(key.toLowerCase().includes("date")||key.endsWith("At")){const date=new Date(String(value));if(!Number.isNaN(date.valueOf()))return date.toLocaleDateString("en-UG",{timeZone:"Africa/Kampala"});}if(key.toLowerCase().includes("amount")||key==="monthlyRent")return new Intl.NumberFormat("en-UG",{style:"currency",currency:"UGX",maximumFractionDigits:0}).format(Number(value));return String(value).replaceAll("_"," ");}
 
 export function ResourceManager({config,tenantMode=false}:{config:ModuleConfig;tenantMode?:boolean}){
   const confirm=useConfirmation();
@@ -28,6 +28,7 @@ export function ResourceManager({config,tenantMode=false}:{config:ModuleConfig;t
   const [leaseEligibility,setLeaseEligibility]=useState<{eligibleProperties:number;eligibleUnits:number;eligibleTenants:number}|null>(null);
   const [selected,setSelected]=useState<Item|null>(null);
   const [printScope,setPrintScope]=useState<"daily"|"all">("daily");
+  const [printGeneratedAt,setPrintGeneratedAt]=useState("");
   const [notificationResidence,setNotificationResidence]=useState("");
   const requestWorkflow=["maintenance","issues"].includes(config.resource);
   const statusUpdate=Boolean(editing&&requestWorkflow&&!tenantMode);
@@ -110,7 +111,7 @@ export function ResourceManager({config,tenantMode=false}:{config:ModuleConfig;t
   }
 
   function edit(item:Item){setEditing(item);setOpen(true);setNotice("")}
-  function printReport(scope:"daily"|"all"){setPrintScope(scope);window.setTimeout(()=>window.print(),0)}
+  function printReport(scope:"daily"|"all"){setPrintScope(scope);setPrintGeneratedAt(new Date().toISOString());window.setTimeout(()=>window.print(),0)}
   const reportItems=printScope==="all"?items:items.filter(item=>{const value=item.createdAt||item.issuedAt||item.paidAt;return value&&new Date(String(value)).toDateString()===new Date().toDateString()});
 
   return <>
@@ -152,7 +153,7 @@ export function ResourceManager({config,tenantMode=false}:{config:ModuleConfig;t
         </div>
       </div>}
     </section>
-    <section className="print-module-report" aria-hidden="true"><header><span>Arua Rental Property Intelligence</span><h1>{config.title} {printScope==="daily"?"daily activity":"complete report"}</h1><p>Generated {new Date().toLocaleString()} · {reportItems.length} record{reportItems.length===1?"":"s"}</p></header><table><thead><tr><th>#</th>{config.columns.map(column=><th key={column.key}>{column.label}</th>)}</tr></thead><tbody>{reportItems.map((item,index)=><tr key={item._id}><td>{index+1}</td>{config.columns.map(column=><td key={column.key}>{display(nested(item,column.key),column.key)}</td>)}</tr>)}</tbody></table><footer>Prepared from the authorized {tenantMode?"resident":"management"} workspace.</footer></section>
+    <section className="print-module-report" aria-hidden="true"><header><span>Arua Rental Property Intelligence</span><h1>{config.title} {printScope==="daily"?"daily activity":"complete report"}</h1><p>Generated {printGeneratedAt?new Date(printGeneratedAt).toLocaleString("en-UG",{timeZone:"Africa/Kampala"}):"when printed"} · {reportItems.length} record{reportItems.length===1?"":"s"}</p></header><table><thead><tr><th>#</th>{config.columns.map(column=><th key={column.key}>{column.label}</th>)}</tr></thead><tbody>{reportItems.map((item,index)=><tr key={item._id}><td>{index+1}</td>{config.columns.map(column=><td key={column.key}>{display(nested(item,column.key),column.key)}</td>)}</tr>)}</tbody></table><footer>Prepared from the authorized {tenantMode?"resident":"management"} workspace.</footer></section>
     {selected&&<div className="record-detail-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)setSelected(null)}}><section className="record-detail" role="dialog" aria-modal="true"><header><div><span className="form-kicker">Record details</span><h2>{labelFor(selected)}</h2></div><button type="button" onClick={()=>setSelected(null)}><Icon name="close"/></button></header><div>{config.columns.map(column=><article key={column.key}><span>{column.label}</span><strong>{display(nested(selected,column.key),column.key)}</strong></article>)}</div><footer><button type="button" className="button button-ghost" onClick={()=>setSelected(null)}>Close</button>{config.resource==="receipts"&&typeof nested(selected,"pdf.url")==="string"&&<button type="button" className="button" onClick={()=>window.open(String(nested(selected,"pdf.url")),"_blank","noopener,noreferrer")}><Icon name="receipt"/>Print receipt</button>}</footer></section></div>}
   </>;
 }
