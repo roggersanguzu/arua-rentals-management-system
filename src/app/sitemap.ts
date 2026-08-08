@@ -1,2 +1,12 @@
 import type { MetadataRoute } from "next";
-export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_APP_URL||"http://localhost:3000";return [{url:base,lastModified:new Date(),changeFrequency:"weekly",priority:1},{url:`${base}/rentals`,lastModified:new Date(),changeFrequency:"daily",priority:.9},{url:`${base}/booking-status`,lastModified:new Date(),changeFrequency:"monthly",priority:.4},{url:`${base}/login`,lastModified:new Date(),changeFrequency:"monthly",priority:.7},{url:`${base}/forgot-password`,lastModified:new Date(),changeFrequency:"yearly",priority:.3}]}
+import { absoluteUrl } from "@/lib/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  return [
+    { url: absoluteUrl("/"), lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/rentals"), lastModified, changeFrequency: "daily", priority: 0.9 },
+    { url: absoluteUrl("/login"), lastModified, changeFrequency: "weekly", priority: 0.6 },
+  ];
+}

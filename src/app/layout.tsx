@@ -1,45 +1,51 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppContact } from "@/components/shared/whatsapp-contact";
+import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Arua Rental Property Intelligence",
-    template: "%s | Arua Rental",
+    default: "Arua Rental Management Software | Property Intelligence System",
+    template: "%s | Arua Rental Management Software",
   },
   description:
-    "Arua Rental Property Intelligence helps property teams and residents manage homes, leases, payments, maintenance and trusted records.",
-  applicationName: "Arua Rental Property Intelligence",
-  authors: [{ name: "Arua Rental Property Intelligence" }],
-  creator: "Arua Rental Property Intelligence",
-  publisher: "Arua Rental Property Intelligence",
-  category: "Property management",
+    "Rental management software in Arua for property managers and landlords. Manage Ugandan rental operations, tenants, leases, rent, maintenance and reporting.",
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Rental management software",
   keywords: [
-    "Arua rentals",
-    "Uganda property management",
-    "tenant portal",
-    "lease management",
-    "rent receipts",
-    "rental housing",
+    "Rental Management Software Arua",
+    "Rental Management Software in Arua",
+    "Arua property management",
+    "Arua rental software",
+    "Arua Property Intelligence",
+    "Uganda Rental Operations",
+    "property management software Uganda",
+    "landlord software Arua",
+    "tenant management Arua",
+    "rent collection software Uganda",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     locale: "en_UG",
-    url: "/",
-    siteName: "Arua Rental Property Intelligence",
-    title: "Arua Rental Property Intelligence",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Arua Rental Management Software | Property Intelligence System",
     description:
-      "Clear rental operations and resident services for properties in Arua.",
+      "A complete property management system for rental operations, landlords and residents in Arua, Uganda.",
+    images: [{ url: absoluteUrl("/images/arua-apartments-hero.png"), width: 1536, height: 1024, alt: "Arua rental management software for property operations in Uganda" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arua Rental Property Intelligence",
+    title: "Arua Rental Management Software",
     description:
-      "Clear rental operations and resident services for properties in Arua.",
+      "Property intelligence for landlords and rental operations in Arua, Uganda.",
+    images: [absoluteUrl("/images/arua-apartments-hero.png")],
   },
   robots: {
     index: true,
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }], shortcut: "/icon.svg" },
   manifest: "/manifest.webmanifest",
 };
 
@@ -59,7 +65,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light dark",
-  themeColor: "#1e3a8a",
+  themeColor: "#173f32",
 };
 
 export default function RootLayout({
@@ -68,6 +74,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <JsonLd />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('arua-rental-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()`,

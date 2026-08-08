@@ -1,12 +1,21 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
+
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
   return {
-    rules: {
-      userAgent: "*",
-      allow: ["/", "/rentals", "/login", "/forgot-password"],
-      disallow: ["/admin/", "/tenant/", "/api/"],
-    },
-    sitemap: `${base}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: ["/", "/rentals", "/login"],
+        disallow: ["/admin/", "/tenant/", "/api/", "/register", "/forgot-password", "/reset-password", "/booking-status"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: ["/", "/rentals", "/login"],
+        disallow: ["/admin/", "/tenant/", "/api/", "/register", "/forgot-password", "/reset-password", "/booking-status"],
+      },
+    ],
+    sitemap: absoluteUrl("/sitemap.xml"),
+    host: SITE_URL,
   };
 }
